@@ -403,6 +403,58 @@ nav a:hover{background:var(--cream)}
 </div>
 </section>
 
+<!-- UGC / video wall: our story reels until customer videos arrive -->
+<style>
+.ugc{padding:clamp(56px,8vw,100px) 0 0}
+.ugc-head{text-align:center;max-width:640px;margin:0 auto 28px}
+.ugc-head h2{font-size:clamp(30px,4vw,46px);margin:6px 0 10px}
+.ugc-head p{margin:0;color:var(--mute)}
+.ugc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);max-width:980px;margin:0 auto}
+.ugc-card{margin:0;display:flex;flex-direction:column;gap:12px}
+.ugc-media{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--navy);box-shadow:0 10px 0 rgba(27,42,65,.12)}
+.ugc-media video{width:100%;height:100%;object-fit:cover;display:block}
+.ugc-snd{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(244,239,230,.94);color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.ugc-snd .w{display:none}.ugc-snd[aria-pressed="true"] .w{display:block}.ugc-snd[aria-pressed="true"] .m{display:none}
+.ugc-snd:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ugc-card figcaption{display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.35;padding:0 4px}
+.ugc-tag{font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.ugc-foot{text-align:center;margin:22px auto 0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.ugc-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 12px;margin:0 calc(-1 * max(5vw,16px));-webkit-overflow-scrolling:touch}.ugc-card{flex:0 0 68%;scroll-snap-align:center}}
+</style>
+<section class="ugc wrap" aria-labelledby="ugcH">
+<div class="ugc-head rv">
+<span class="ugc-tag">Our story</span>
+<h2 id="ugcH">Three short reels. One odd moose.</h2>
+<p>Customer videos land here after launch. Until then, here's how Odd Moose started.</p>
+</div>
+<div class="ugc-row">
+<figure class="ugc-card">
+<div class="ugc-media"><video src="/media/story-1.mp4" poster="/media/story-1.jpg" muted loop playsinline preload="metadata" aria-label="Why does Mo wear a sock on his head?"></video>
+<button class="ugc-snd" type="button" aria-label="Play with sound: Why does Mo wear a sock on his head?" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="m" d="m22 9-6 6M16 9l6 6"/></svg></button></div>
+<figcaption><span class="ugc-tag">Part 1 · The moose</span><b>Why does Mo wear a sock on his head?</b></figcaption>
+</figure>
+<figure class="ugc-card">
+<div class="ugc-media"><video src="/media/story-2.mp4" poster="/media/story-2.jpg" muted loop playsinline preload="metadata" aria-label="Why only 50 pairs of each sock?"></video>
+<button class="ugc-snd" type="button" aria-label="Play with sound: Why only 50 pairs of each sock?" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="m" d="m22 9-6 6M16 9l6 6"/></svg></button></div>
+<figcaption><span class="ugc-tag">Part 2 · The fifty</span><b>Why only 50 pairs of each sock?</b></figcaption>
+</figure>
+<figure class="ugc-card">
+<div class="ugc-media"><video src="/media/story-3.mp4" poster="/media/story-3.jpg" muted loop playsinline preload="metadata" aria-label="Why is there a free pair in your first order?"></video>
+<button class="ugc-snd" type="button" aria-label="Play with sound: Why is there a free pair in your first order?" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="m" d="m22 9-6 6M16 9l6 6"/></svg></button></div>
+<figcaption><span class="ugc-tag">Part 3 · The deal</span><b>Why is there a free pair in your first order?</b></figcaption>
+</figure>
+</div>
+<p class="ugc-foot">Got our socks on? Tag <b>@oddmoose.ca</b> and your video could be up here.</p>
+</section>
+<script>
+(()=>{const vids=[...document.querySelectorAll('.ugc video')];if(!vids.length)return;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.5});vids.forEach(v=>io.observe(v))}
+document.querySelectorAll('.ugc-snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentElement.querySelector('video');const on=b.getAttribute('aria-pressed')!=='true';
+document.querySelectorAll('.ugc-snd').forEach(o=>{if(o!==b){o.setAttribute('aria-pressed','false');const ov=o.parentElement.querySelector('video');ov.muted=true}});
+v.muted=!on;b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',(on?'Mute: ':'Play with sound: ')+v.getAttribute('aria-label'));if(on){v.currentTime=0;v.play().catch(()=>{})}}))})();
+</script>
+
 <!-- Reviews (honest pre-launch) -->
 <style>
 .rev{padding:clamp(56px,8vw,100px) 0;text-align:center}
