@@ -180,6 +180,9 @@ nav a:hover{background:var(--cream)}
 <style>
 .shop{padding:clamp(36px,5vw,64px) 0 clamp(56px,8vw,100px)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
+.sublist{scroll-margin-top:90px}.sublist+.sublist{margin-top:clamp(40px,6vw,64px)}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:22px 0 18px;padding-bottom:10px;border-bottom:3px solid var(--navy)}
+.subh h3{margin:0;font-size:clamp(24px,3vw,32px)}.subh span{color:var(--mute);font-size:15px}
 .tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);font-weight:600}
 .tabs button[aria-pressed=true]{background:var(--navy);color:var(--cream)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -215,8 +218,10 @@ nav a:hover{background:var(--cream)}
 </style>
 <section class="shop wrap" id="shop" aria-labelledby="shopH">
 <h2 id="shopH" class="rv">The Launch Drop</h2>
-<div class="tabs" role="group" aria-label="Filter by line" id="tabs"></div>
-<div class="grid" id="grid"></div>
+<div class="sublist" id="crew"><div class="subh"><h3>Odd Crew</h3><span>Crew socks · $15.99 a pair · 3 for $39.99</span></div>
+<div class="grid" id="grid"></div></div>
+<div class="sublist" id="pilates"><div class="subh"><h3>Pilates grip</h3><span>Grip socks for Pilates, yoga and barre · $19.99 a pair · 2 for $35.99</span></div>
+<div class="grid" id="ggrid"></div></div>
 </section>
 
 <!-- Kids -->
@@ -509,7 +514,7 @@ v.muted=!on;b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label
 <h2 id="fH" class="rv" style="margin-bottom:18px">Questions, eh?</h2>
 <details><summary>What size are the socks?</summary><p>Odd Crew socks come in one size that fits men's US 7–12 and women's US 8–13. Grip socks fit women's US 5–10. Dress socks (Drop 4, December 2027) will come in S/M and L/XL.</p></details>
 <details><summary>How often do you release new designs?</summary><p>About every 100 days. Each drop is timed for the gift days ahead: Father's Day and Canada Day in late May, Thanksgiving and the holidays in early September, a fresh start in December. Every design is made once, 50 pairs, so when it's gone it's gone unless enough of you ask for it back.</p></details>
-<details><summary>How do the bundle deals work?</summary><p>Mix any designs within a line and the price drops automatically: Odd Crew 3 for $39.99, Dress 3 for $42, Yoga grip 2 for $35.99, and Moose Basics 3 for $24. The 3-pack builder does the Odd Crew deal in one click.</p></details>
+<details><summary>How do the bundle deals work?</summary><p>Mix any designs within a line and the price drops automatically: Odd Crew 3 for $39.99, Dress 3 for $42, Pilates grip 2 for $35.99, and Moose Basics 3 for $24. The 3-pack builder does the Odd Crew deal in one click.</p></details>
 <details><summary>How much is shipping?</summary><p>Free across Canada on orders of $59 or more after discounts. Under that, it's a flat $9.99 anywhere in Canada. Orders ship from Ontario in 1–2 business days and usually arrive in 2–7 business days.</p></details>
 <details><summary>Can I return socks?</summary><p>Unworn, unwashed pairs in their original packaging can be returned within 30 days. Faulty pairs are replaced free. See the <a href="#returns">returns policy</a>.</p></details>
 <details><summary>How do I wash them?</summary><p>Turn them inside out, wash cold with like colours, and tumble dry low or hang dry. Skip the bleach.</p></details>
@@ -551,7 +556,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer ul a{te
 <div class="news"><h3>Get 10% off your first order</h3><p style="margin:0;color:var(--mute)">New drops, Mo's bad jokes, no spam. Unsubscribe anytime.</p>
 <form id="nForm" novalidate><label class="sr" for="nEmail">Email</label><input id="nEmail" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Join</button></form>
 <p id="nMsg" role="status" style="min-height:24px;font-weight:600"></p></div>
-<div><h3>Shop</h3><ul><li><a href="#shop" data-f="crew">Odd Crew</a></li><li><a href="#shop" data-f="grip">Yoga grip</a></li><li><a href="#kids">Kids</a></li><li><a href="#soon">Dress socks (soon)</a></li><li><a href="#soon">Moose Basics (soon)</a></li><li><a href="#gifting">Gift boxes</a></li></ul></div>
+<div><h3>Shop</h3><ul><li><a href="#crew" data-f="crew">Odd Crew</a></li><li><a href="#pilates" data-f="grip">Pilates grip</a></li><li><a href="#kids">Kids</a></li><li><a href="#soon">Dress socks (soon)</a></li><li><a href="#soon">Moose Basics (soon)</a></li><li><a href="#gifting">Gift boxes</a></li></ul></div>
 <div><h3>Help</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="#shipping">Shipping</a></li><li><a href="#returns">Returns</a></li><li><a href="#contact">Contact us</a></li></ul></div>
 <div><h3>Odd Moose</h3><ul><li><a href="#story">Our story</a></li><li><a href="#gifting">Wholesale</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#terms">Terms</a></li><li><a href="https://www.instagram.com/oddmoose.ca/" rel="noopener">Instagram</a></li></ul></div>
 </div>
@@ -791,11 +796,11 @@ P.forEach(p=>{if(IMGS[p.id])p.img=IMGS[p.id]});
 const REG={crew:24.99,grip:29.99};
 const BIG={crew:[6,74.99]};
 const TIER={crew:[3,39.99,15.99],grip:[2,35.99,19.99],kids:[3,29.99,12.99],dress:[3,42,16],basics:[3,24,9]};
-const CATS={all:'All',crew:'Odd Crew',grip:'Yoga grip',kids:'Kids',dress:'Dress',basics:'Moose Basics'};
+const CATS={all:'All',crew:'Odd Crew',grip:'Pilates grip',kids:'Kids',dress:'Dress',basics:'Moose Basics'};
 const KORD=["k-beaver", "k-moosicorn", "k-plow", "k-bunny", "k-dino", "k-pancakes", "k-rocket", "k-owl", "k-sasquatch", "k-canoe"];
 const STOCK=50,LIVE=P.filter(p=>!p.soon&&p.cat!=='kids'),SOON=P.filter(p=>p.soon),KIDS=P.filter(p=>p.cat==='kids').sort((a,b)=>KORD.indexOf(a.id)-KORD.indexOf(b.id));
 const KSZ={S:'S · ages 3–6',M:'M · ages 7–10'};
-const TABS={all:'All',crew:'Odd Crew',grip:'Yoga grip'};
+const TABS={all:'All',crew:'Odd Crew',grip:'Pilates grip'};
 const WHEN={dress:'Dec 2027',basics:'Sept 2027',grip:'Dec 2027'};
 
 /* ---------- announcement bar ---------- */
@@ -811,7 +816,7 @@ $('#pegs').innerHTML=['sorry','notcold','honk','six','rockies','grip'].map(id=>`
 $('#trk').innerHTML=Array(2).fill(['STAY ODD, EH','<i>✦</i>','3 FOR $39.99','<i>✦</i>','RESERVE FREE','<i>✦</i>','NEW DESIGNS EVERY 100 DAYS','<i>✦</i>','ONLY 50 PAIRS EACH','<i>✦</i>','FREE SHIPPING $59+','<i>✦</i>']).flat().join('<span></span>');
 
 /* ---------- lines ---------- */
-const LC=[['crew','Odd Crew','Loud jokes, soft cotton.','#C21F35','#fff','sorry'],['dress','Dress','For meetings you pretend to enjoy.','#1B2A41','#F4EFE6','maple'],['grip','Yoga grip','Pilates without the slide.','#2F7D6D','#fff','grip'],['basics','Moose Basics','Plain pairs that last.','#E9E3D7','#1B2A41','b-contrast']];
+const LC=[['crew','Odd Crew','Loud jokes, soft cotton.','#C21F35','#fff','sorry'],['dress','Dress','For meetings you pretend to enjoy.','#1B2A41','#F4EFE6','maple'],['grip','Pilates grip','Pilates without the slide.','#2F7D6D','#fff','grip'],['basics','Moose Basics','Plain pairs that last.','#E9E3D7','#1B2A41','b-contrast']];
 $('#lgrid').innerHTML=LC.map(([k,t,d,bg,fg,id])=>{const soon=!TABS[k];return `<a class="lc rv" href="${soon?'#soon':'#shop'}" ${soon?'':`data-f="${k}"`} style="background:${bg};color:${fg};position:relative">${soon?`<span class="soonb">${WHEN[k]}</span>`:''}<h3>${t}</h3><p>${soon?'Coming soon. '+d:d}</p><div class="pic"${soon?' style="opacity:.6"':''}>${sock(P.find(p=>p.id===id).s)}</div></a>`}).join('');
 
 let resv=store.get('resv')||{email:'',ids:[]};
@@ -819,13 +824,13 @@ const isR=id=>resv.ids.includes(id);
 /* ---------- shop ---------- */
 let filt='all';
 const renderShop=()=>{
-$('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===filt}">${k==='all'?'All '+LIVE.length:v}</button>`).join('');
-$('#grid').innerHTML=LIVE.filter(p=>filt==='all'||p.cat===filt).map(p=>`<article class="card"><div class="ph${p.img?' photo':''}">${p.tag?`<span class="badge">${p.tag}</span>`:''}${p.img?`<img src="${p.img[0].src}" alt="${p.img[0].alt}, pair" loading="lazy" width="700" height="700"><img class="alt" src="${p.img[1].src}" alt="" loading="lazy" width="700" height="700">`:sock(p.s)}</div><h3>${p.name}</h3><p class="ln">${p.line}</p><div class="row"><span class="price">${REG[p.cat]?`<s class="reg">$${REG[p.cat]}</s> `:''}$${p.price}${REG[p.cat]?'<small class="lp"> launch price</small>':''}<small> · ${TIER[p.cat][0]} for $${TIER[p.cat][1]}</small><small class="made">${STOCK} made · free to reserve</small></span><button class="add${isR(p.id)?' done':''}" data-id="${p.id}">${isR(p.id)?'Reserved ✓':'Reserve'}</button></div></article>`).join('');
+const cardH=p=>`<article class="card"><div class="ph${p.img?' photo':''}">${p.tag?`<span class="badge">${p.tag}</span>`:''}${p.img?`<img src="${p.img[0].src}" alt="${p.img[0].alt}, pair" loading="lazy" width="700" height="700"><img class="alt" src="${p.img[1].src}" alt="" loading="lazy" width="700" height="700">`:sock(p.s)}</div><h3>${p.name}</h3><p class="ln">${p.line}</p><div class="row"><span class="price">${REG[p.cat]?`<s class="reg">$${REG[p.cat]}</s> `:''}$${p.price}${REG[p.cat]?'<small class="lp"> launch price</small>':''}<small> · ${TIER[p.cat][0]} for $${TIER[p.cat][1]}</small><small class="made">${STOCK} made · free to reserve</small></span><button class="add${isR(p.id)?' done':''}" data-id="${p.id}">${isR(p.id)?'Reserved ✓':'Reserve'}</button></div></article>`;
+$('#grid').innerHTML=LIVE.filter(p=>p.cat==='crew').map(cardH).join('');
+$('#ggrid').innerHTML=LIVE.filter(p=>p.cat==='grip').map(cardH).join('');
 };
 renderShop();
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.k;renderShop()}};
-document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f&&TABS[f.dataset.f]){filt=f.dataset.f;renderShop()}});
-$('#grid').onclick=e=>{const b=e.target.closest('.add');if(!b)return;openRsv([b.dataset.id])};
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f&&TABS[f.dataset.f]&&f.dataset.f!=='all'){e.preventDefault();document.getElementById(f.dataset.f==='grip'?'pilates':'crew').scrollIntoView({behavior:'smooth'})}});
+$('#grid').onclick=$('#ggrid').onclick=e=>{const b=e.target.closest('.add');if(!b)return;openRsv([b.dataset.id])};
 
 
 /* ---------- kids section ---------- */
