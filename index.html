@@ -610,6 +610,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer ul a{te
 .modal .x{z-index:2;background:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.12)}
 #rsv .rp{min-height:0;overflow:hidden}
 #rForm{position:sticky;bottom:-1px;background:var(--paper);padding:10px 0 4px;margin:0 -2px;z-index:1}
+.modal .mb>*{flex-shrink:0}
+#rMsg{margin:0;font-weight:600;font-size:15px;line-height:1.4}#rMsg:empty{display:none}
+.rConsent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mute);line-height:1.4;cursor:pointer}
+.rConsent input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--red)}
+.rHp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 @media(max-height:760px){#rsv .rp svg{height:180px}#rsv .rp.many svg{height:110px}.mb{gap:8px}.mb h2{font-size:28px}#rsv ul.perks{gap:6px;margin-bottom:8px}#rsv ul.perks li{font-size:14px}}
 @media(max-width:700px){#rsv .card2{grid-template-rows:auto minmax(0,1fr)}#rsv .rp{padding:10px;max-height:120px}#rsv .rp svg,#rsv .rp.many svg{height:96px}.modal{padding:10px}.modal .card2{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);border-radius:22px}}
 </style>
@@ -626,9 +631,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer ul a{te
 <li><b>3</b><span><strong>First 50 people to reserve</strong> get a free mystery pair in their first order. On us.</span></li>
 </ul>
 <div class="xs" id="rXs"></div>
-<form id="rForm" novalidate style="display:grid;gap:10px"><label class="sr" for="rEmail">Email</label><input id="rEmail" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn red" type="submit" id="rBtn">Reserve free</button></form>
-<p id="rMsg" role="status" style="min-height:20px;margin:8px 0 0;font-weight:600"></p>
-<p class="fine">Reserving is free and isn't an order: you pay nothing now and only buy if you want to at launch. The free mystery pair is for the first 50 people to reserve only: one pair per customer, added to their first order placed within 14 days of launch. Designs with the most reservations get made first.</p>
+<form id="rForm" novalidate style="display:grid;gap:10px"><label class="sr" for="rEmail">Email</label><input id="rEmail" type="email" placeholder="you@email.com" autocomplete="email" required maxlength="254"><div class="rHp" aria-hidden="true"><label for="rWeb">Leave this empty</label><input id="rWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div><label class="rConsent" for="rNews"><input id="rNews" type="checkbox"><span>Also email me new drops and offers (optional). Unsubscribe anytime.</span></label><button class="btn red" type="submit" id="rBtn">Reserve free</button><p id="rMsg" role="status" aria-live="polite"></p></form>
+<p class="fine">Reserving is free and isn't an order: you pay nothing now and only buy if you want to at launch. The free mystery pair is for the first 50 people to reserve only: one pair per customer, added to their first order placed within 14 days of launch. Designs with the most reservations get made first. We only use your email for your reservation and launch day, plus news if you ticked the box.</p>
 </div>
 </div>
 </div>
@@ -840,10 +844,21 @@ $('#rsvX').onclick=closeRsv;
 $('#rXs').onclick=e=>{const b=e.target.closest('[data-xs]');if(b)openRsv(rIds.concat(b.dataset.xs))};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRsv()});
 $('#rsv').addEventListener('click',e=>{if(e.target.id==='rsv')closeRsv()});
-$('#rForm').onsubmit=e=>{e.preventDefault();const v=$('#rEmail').value.trim();
-if(!okEmail(v)){$('#rMsg').style.color='var(--red)';$('#rMsg').textContent='Please enter a valid email.';return}
-resv.email=v;rIds.forEach(id=>{if(!isR(id))resv.ids.push(id)});store.set('resv',resv);
-$('#rMsg').style.color='var(--pine)';$('#rMsg').textContent="You're on the list! We'll email you on launch day. If you're one of the first 50, a free mystery pair goes in your first order.";$('#rBtn').textContent='Reserved ✓';
+/* Reservations are saved to the Odd Moose Google Sheet (Apps Script web app). Paste its /exec URL here. */
+const RSV_URL='';
+let rBusy=false;
+function rSay(t,ok){const m=$('#rMsg');m.style.color=ok?'var(--pine)':'var(--red)';m.textContent=t}
+$('#rForm').onsubmit=async e=>{e.preventDefault();if(rBusy)return;const v=$('#rEmail').value.trim();
+if(!okEmail(v)){rSay('Please enter a valid email.',false);return}
+if($('#rWeb').value)return;
+if(!RSV_URL){rSay("Thanks! Reservations open in the next few days. Follow @oddmoose.ca so you don't miss it.",true);return}
+rBusy=true;$('#rBtn').textContent='Saving…';$('#rBtn').disabled=true;
+const names=rIds.map(id=>(P.find(p=>p.id===id)||{}).name).filter(Boolean);
+let res=null;try{const r=await fetch(RSV_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({email:v,socks:names,news:$('#rNews').checked,page:location.pathname})});res=await r.json()}catch(err){res=null}
+rBusy=false;$('#rBtn').disabled=false;
+if(!res||!res.ok){$('#rBtn').textContent='Reserve free';rSay(res&&res.error==='email'?'Please check your email address.':"Sorry, that didn't save. Please try again in a moment.",false);return}
+resv.email=v;rIds.forEach(id=>{if(!isR(id))resv.ids.push(id)});store.set('resv',resv);$('#rBtn').textContent='Reserved ✓';
+const n=res.position;rSay(n&&n<=50?`You're #${n} on the list, so a free mystery pair goes in your first order. We'll email you on launch day.`:`You're on the list${n?' (#'+n+')':''}! We'll email you on launch day.`,true);
 renderShop();renderCart();if(rIds.length>1){picks=[];renderBundle()}
 const c=$('#count');c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),300)};
 
