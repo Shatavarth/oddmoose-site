@@ -313,13 +313,6 @@ nav a:hover{background:var(--cream)}
 .ups .th svg{height:44px;width:auto}.ups div{flex:1}.ups small{display:block;color:var(--mute)}
 .ups button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:600}
 </style>
-<section class="packs" id="packs" aria-labelledby="pkH">
-<div class="wrap">
-<h2 id="pkH">Ready-made packs</h2>
-<p class="sub">Can't pick? We did it for you. One click reserves the whole pack at the pack price.</p>
-<div class="pgrid" id="pgrid"></div>
-</div>
-</section>
 
 <!-- Story -->
 <style>
@@ -424,7 +417,7 @@ nav a:hover{background:var(--cream)}
 <div class="wrap">
 <h2 id="gH" class="rv">Gifts, teams and good shops.</h2>
 <div class="ggrid">
-<div class="gc rv"><h3>The Moose Box</h3><p>A sturdy fold-out gift box: lift the lid, the walls fall open and the inside becomes a moose. Holds three pairs, with a card inside giving them 10% off their next order.</p><ul><li>Add it to any order: $4.99 a box</li><li>One box holds 3 pairs</li><li>Inside: 10% off their next order, from us</li><li>Free gift note at checkout</li></ul><a class="btn mus" href="#packs">Shop packs to gift</a></div>
+<div class="gc rv"><h3>The Moose Box</h3><p>A sturdy fold-out gift box: lift the lid, the walls fall open and the inside becomes a moose. Holds three pairs, with a card inside giving them 10% off their next order.</p><ul><li>Add it to any order: $4.99 a box</li><li>One box holds 3 pairs</li><li>Inside: 10% off their next order, from us</li><li>Free gift note at checkout</li></ul><a class="btn mus" href="#bundle">Build a 3-pack to gift</a></div>
 <div class="gc rv"><h3>Corporate &amp; wholesale</h3><p>Custom socks with your logo from 100 pairs, or stock Odd Moose in your shop from 24 pairs. Gift stores, tourist shops and teams welcome.</p>
 <form id="wForm" novalidate>
 <label for="wName">Business name</label><input id="wName" required autocomplete="organization">
@@ -856,7 +849,7 @@ function renderCart(){
 if(typeof resv!=='undefined'){const ids=resv.ids.filter(id=>P.find(p=>p.id===id));$('#count').textContent=ids.length;
 $('#ship').innerHTML='Free to reserve. Nothing is charged until launch.';
 $('#items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="it"><div class="th">${sock(p.s)}</div><div><b>${p.name}</b><small>${CATS[p.cat]}${p.cat==='kids'?' '+KSZ[kSize(id)]:''} · $${p.price} at launch</small></div><div class="qty"><button data-un="${id}" aria-label="Remove ${p.name}">✕</button></div></div>`}).join(''):`<div class="empty"><p>No reservations yet. Mo is waiting.</p><a class="btn" href="#shop" id="emptyShop">Pick your designs</a></div>`;
-$('#df').innerHTML=ids.length?`<div class="nudge">🎁 First 50 to reserve get a free mystery pair in their first order</div><div class="r"><span>Price at launch</span><span>Crew $15.99 · Grip $19.99 · Kids $12.99</span></div><div class="r"><span>Shipping</span><span>$9.99 · free over $59</span></div><div class="r t"><span>To pay today</span><span>$0.00</span></div><p style="margin:0;font-size:14px;color:var(--mute)">We'll email ${resv.email||'you'} on launch day.</p>`:'';return}
+$('#df').innerHTML=ids.length?`${packTip(ids)}<div class="nudge">🎁 First 50 to reserve get a free mystery pair in their first order</div><div class="r"><span>Price at launch</span><span>Crew $15.99 · Grip $19.99 · Kids $12.99</span></div><div class="r"><span>Shipping</span><span>$9.99 · free over $59</span></div><div class="r t"><span>To pay today</span><span>$0.00</span></div><p style="margin:0;font-size:14px;color:var(--mute)">We'll email ${resv.email||'you'} on launch day.</p>`:'';return}
 const t=totals();$('#count').textContent=t.count;
 const left=Math.max(0,SHIPFREE-t.after);
 $('#ship').innerHTML=(t.count&&left===0?'Free shipping unlocked':`You're ${money(left)} away from free shipping`)+`<div class="bar"><i style="width:${Math.min(100,t.after/SHIPFREE*100)}%"></i></div>`;
@@ -886,13 +879,21 @@ const PACKS=[
 {name:'The Cottage Pack',line:'Lake, mountains and a toque. Long weekend energy.',ids:['loon','rockies','stripes']},
 {name:'The Full Moose',line:'Six designs, the best price per pair we do.',ids:['sorry','notcold','honk','six','panda','goose']},
 {name:'The Studio Pack',line:'Two grip pairs for yoga, Pilates and barre.',ids:['grip','namaste']}];
-function packPrice(ids){const n={crew:0,grip:0,dress:0,basics:0};ids.forEach(id=>{const p=P.find(x=>x.id===id);if(p)n[p.cat]++});
+function packPrice(ids){const n={crew:0,grip:0,kids:0,dress:0,basics:0};ids.forEach(id=>{const p=P.find(x=>x.id===id);if(p)n[p.cat]++});
 return Object.entries(TIER).reduce((s,[k,[m,b,u]])=>{let c=n[k],x=0;if(BIG[k]){x+=Math.floor(c/BIG[k][0])*BIG[k][1];c%=BIG[k][0]}return s+x+Math.floor(c/m)*b+(c%m)*u},0)}
+/* ---------- pack suggestion in the bag ---------- */
+function packTip(ids){let PK;try{PK=PACKS}catch(e){return ''}const have=new Set(ids);let best=null;
+PK.forEach((k,i)=>{if(!k.ids.every(id=>LIVE.find(p=>p.id===id)))return;const got=k.ids.filter(id=>have.has(id)).length,miss=k.ids.length-got;
+if(got>0&&miss>0&&(!best||got/k.ids.length>best.r||(got/k.ids.length===best.r&&miss<best.miss)))best={k,i,r:got/k.ids.length,miss}});
+if(!best)return '';const k=best.k,miss=k.ids.filter(id=>!have.has(id)),mp=miss.map(id=>P.find(p=>p.id===id));
+const full=k.ids.reduce((s,id)=>s+P.find(p=>p.id===id).price,0),pr=packPrice(k.ids);
+return `<div class="ups packtip"><div class="th">${sock(mp[0].s)}</div><div><b>Complete ${k.name}</b><small>Add ${mp.map(p=>p.name).join(' + ')} · whole pack $${pr.toFixed(2)}${full-pr>0.009?` (save $${(full-pr).toFixed(2)})`:''}</small></div><button type="button" data-pk="${best.i}">Add ${miss.length>1?'them':'it'}</button></div>`}
+$('#drawer').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;const have=new Set(resv.ids);openRsv(PACKS[+b.dataset.pk].ids.filter(id=>!have.has(id)))});
+renderCart();
 function renderPacks(){const el=$('#pgrid');if(!el)return;
 el.innerHTML=PACKS.filter(k=>k.ids.every(id=>LIVE.find(p=>p.id===id))).map((k,i)=>{const ps=k.ids.map(id=>P.find(p=>p.id===id));const full=ps.reduce((s,p)=>s+p.price,0),pr=packPrice(k.ids);
 return `<article class="pk"><div class="pics">${ps.slice(0,3).map(p=>sock(p.s)).join('')}</div><h3>${k.name}</h3><p>${k.line}</p><p>${ps.map(p=>p.name).join(' · ')}</p><div class="pp">$${pr.toFixed(2)}<s>$${full.toFixed(2)}</s><em>save $${(full-pr).toFixed(2)}</em></div><button class="btn" data-pk="${PACKS.indexOf(k)}">Reserve this pack</button></article>`}).join('')}
-renderPacks();
-$('#pgrid').onclick=e=>{const b=e.target.closest('[data-pk]');if(b)openRsv(PACKS[+b.dataset.pk].ids)};
+
 /* cross-sell: what pairs well with a design */
 function pairsWith(ids){const cats=new Set(ids.map(id=>P.find(p=>p.id===id)?.cat));const pool=LIVE.filter(p=>!ids.includes(p.id));
 const pk=PACKS.find(k=>ids.some(id=>k.ids.includes(id))&&k.ids.length<=3);let out=pk?pool.filter(p=>pk.ids.includes(p.id)):[];
