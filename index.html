@@ -750,7 +750,7 @@ const P=[
 {id:'namaste',name:'Namaste, Eh',line:'Inner peace, outer politeness.',cat:'grip',price:19.99,tag:'Grip',s:{base:'#1B2A41',cuff:'#E8A33D',heel:'#E8A33D',txt:'NAMASTE',fs:17,tc:'#F4EFE6',grip:1,gc:'#E8A33D',alt:'Navy grip sock reading NAMASTE'}},
 {id:'downward',name:'Downward Moose',line:'Mo tried yoga once. He loved the socks.',cat:'grip',price:19.99,tag:'Grip',s:{base:'#2F7D6D',cuff:'#F4EFE6',heel:'#F4EFE6',pat:'dotsm',pc:'#F4EFE6',grip:1,gc:'#F4EFE6',alt:'Pine grip sock with small cream dots'}},
 {id:'sunrise',soon:1,name:'Sunrise Flow',line:'For 6 a.m. classes and big intentions.',cat:'grip',price:19.99,tag:'Grip',s:{base:'#E8A33D',cuff:'#1B2A41',heel:'#1B2A41',pat:'diag',pc:'#F4EFE6',grip:1,gc:'#1B2A41',alt:'Mustard grip sock with cream diagonal stripes'}},
-{id:'barre',name:'Barre Blush',line:'Soft pink check, serious grip.',cat:'grip',price:19.99,tag:'Grip',s:{base:'#E9B9AE',cuff:'#2F7D6D',heel:'#2F7D6D',pat:'check',pc:'#FFFFFF',grip:1,gc:'#2F7D6D',alt:'Blush pink checked grip sock'}},
+{id:'barre',name:'Berry Blush',line:'Soft pink check, serious grip.',cat:'grip',price:19.99,tag:'Grip',s:{base:'#E9B9AE',cuff:'#2F7D6D',heel:'#2F7D6D',pat:'check',pc:'#FFFFFF',grip:1,gc:'#2F7D6D',alt:'Blush pink checked grip sock'}},
 {id:'b-navy',soon:1,name:'Midnight Navy',line:'The one you reach for first.',cat:'basics',price:9,s:{base:'#1B2A41',cuff:'#1B2A41',heel:'#24365A',pat:'rib',pc:'#3A4B66',alt:'Plain navy ribbed sock'}},
 {id:'b-black',soon:1,name:'Black Out',line:'Goes with everything. Even funerals.',cat:'basics',price:9,s:{base:'#17181B',cuff:'#17181B',heel:'#26282D',pat:'rib',pc:'#33363C',alt:'Plain black ribbed sock'}},
 {id:'b-char',soon:1,name:'Charcoal',line:'Darker than grey, kinder than black.',cat:'basics',price:9,s:{base:'#3A3F47',cuff:'#3A3F47',heel:'#2E3239',pat:'rib',pc:'#4B515B',alt:'Plain charcoal ribbed sock'}},
@@ -785,7 +785,8 @@ const IMGS={'k-moosicorn':['moosicorn-1','moosicorn-2','moosicorn-4','moosicorn-
 'panda':['panda-1','panda-2','panda-3','panda-4','panda-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Trash Panda crew socks'})),
 'grip':['grip-1','grip-2','grip-3','grip-4','grip-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Pilates Grip socks'})),
 'namaste':['namaste-1','namaste-2','namaste-3','namaste-4','namaste-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Namaste, Eh grip socks'})),
-'downward':['downward-1','downward-2','downward-3','downward-4','downward-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Downward Moose grip socks'}))};
+'downward':['downward-1','downward-2','downward-3','downward-4','downward-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Downward Moose grip socks'})),
+'barre':['berry-1','berry-2','berry-3','berry-4','berry-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Berry Blush grip socks'}))};
 P.forEach(p=>{if(IMGS[p.id])p.img=IMGS[p.id]});
 const REG={crew:24.99,grip:29.99};
 const BIG={crew:[6,74.99]};
