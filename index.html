@@ -782,7 +782,8 @@ P.push(
 );
 /* product photos (shown instead of the drawing when present) */
 const IMGS={'k-moosicorn':['moosicorn-1','moosicorn-2','moosicorn-4','moosicorn-5','moosicorn-6','moosicorn-3'].map(n=>({src:`/media/kids/${n}.jpg?v=2`,alt:'Moosicorn kids socks'})),
-'k-rocket':['rocket-1','rocket-2','rocket-3','rocket-4','rocket-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Maple Rocket kids socks'}))};
+'k-rocket':['rocket-1','rocket-2','rocket-3','rocket-4','rocket-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Maple Rocket kids socks'})),
+'loon':['loon-1','loon-2','loon-3','loon-4','loon-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Muskoka Loon crew socks'}))};
 P.forEach(p=>{if(IMGS[p.id])p.img=IMGS[p.id]});
 const REG={crew:24.99,grip:29.99};
 const BIG={crew:[6,74.99]};
@@ -816,7 +817,7 @@ const isR=id=>resv.ids.includes(id);
 let filt='all';
 const renderShop=()=>{
 $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===filt}">${k==='all'?'All '+LIVE.length:v}</button>`).join('');
-$('#grid').innerHTML=LIVE.filter(p=>filt==='all'||p.cat===filt).map(p=>`<article class="card"><div class="ph">${p.tag?`<span class="badge">${p.tag}</span>`:''}${sock(p.s)}</div><h3>${p.name}</h3><p class="ln">${p.line}</p><div class="row"><span class="price">${REG[p.cat]?`<s class="reg">$${REG[p.cat]}</s> `:''}$${p.price}${REG[p.cat]?'<small class="lp"> launch price</small>':''}<small> · ${TIER[p.cat][0]} for $${TIER[p.cat][1]}</small><small class="made">${STOCK} made · free to reserve</small></span><button class="add${isR(p.id)?' done':''}" data-id="${p.id}">${isR(p.id)?'Reserved ✓':'Reserve'}</button></div></article>`).join('');
+$('#grid').innerHTML=LIVE.filter(p=>filt==='all'||p.cat===filt).map(p=>`<article class="card"><div class="ph${p.img?' photo':''}">${p.tag?`<span class="badge">${p.tag}</span>`:''}${p.img?`<img src="${p.img[0].src}" alt="${p.img[0].alt}, pair" loading="lazy" width="700" height="700"><img class="alt" src="${p.img[1].src}" alt="" loading="lazy" width="700" height="700">`:sock(p.s)}</div><h3>${p.name}</h3><p class="ln">${p.line}</p><div class="row"><span class="price">${REG[p.cat]?`<s class="reg">$${REG[p.cat]}</s> `:''}$${p.price}${REG[p.cat]?'<small class="lp"> launch price</small>':''}<small> · ${TIER[p.cat][0]} for $${TIER[p.cat][1]}</small><small class="made">${STOCK} made · free to reserve</small></span><button class="add${isR(p.id)?' done':''}" data-id="${p.id}">${isR(p.id)?'Reserved ✓':'Reserve'}</button></div></article>`).join('');
 };
 renderShop();
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.k;renderShop()}};
