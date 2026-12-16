@@ -279,7 +279,10 @@ nav a:hover{background:var(--cream)}
 .slot svg{height:80%}
 .slot button{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:var(--navy);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:14px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.chips button img{width:28px;height:28px;border-radius:50%;object-fit:cover;margin-left:-8px;background:#fff}
+.chips button[aria-pressed=true]{background:var(--navy);color:var(--cream)}
+.slot.full.ph{background:#fff}.slot.full.ph{overflow:hidden}.slot.full.ph img{width:100%;height:100%;object-fit:cover;border-radius:15px}
 .bar{height:12px;border-radius:999px;background:rgba(27,42,65,.18);overflow:hidden}.bar i{display:block;height:100%;background:var(--navy);transition:width .4s}
 @media(max-width:860px){.bwrap{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -948,10 +951,10 @@ renderShop();renderKids();renderCart();if(rIds.length>1){picks=[];renderBundle()
 const c=$('#count');c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),300)};
 
 /* ---------- bundle builder ---------- */
-let picks=[];const crewP=P.filter(p=>p.cat==='crew');
+let picks=[];const crewP=LIVE.filter(p=>p.cat==='crew');
 function renderBundle(){
-$('#slots').innerHTML=[0,1,2].map(i=>picks[i]?`<div class="slot full">${sock(P.find(p=>p.id===picks[i]).s)}<button data-r="${i}" aria-label="Remove">✕</button></div>`:`<div class="slot">Pair ${i+1}</div>`).join('');
-$('#chips').innerHTML=crewP.map(p=>`<button data-p="${p.id}">+ ${p.name}</button>`).join('');
+$('#slots').innerHTML=[0,1,2].map(i=>{const q=picks[i]&&P.find(p=>p.id===picks[i]);return q?`<div class="slot full${q.img?' ph':''}">${q.img?`<img src="${q.img[0].src}" alt="${q.name}">`:sock(q.s)}<button data-r="${i}" aria-label="Remove ${q.name}">✕</button></div>`:`<div class="slot">Pair ${i+1}</div>`}).join('');
+$('#chips').innerHTML=crewP.map(p=>`<button data-p="${p.id}"${picks.includes(p.id)?' aria-pressed="true"':''}>${p.img?`<img src="${p.img[0].src}" alt="" width="28" height="28">`:''}+ ${p.name}</button>`).join('');
 $('#bbar').style.width=picks.length/3*100+'%';
 $('#bmsg').textContent=picks.length<3?`Pick ${3-picks.length} more design${3-picks.length>1?'s':''} to unlock $39.99.`:'Nice. That\'s $47.97 of socks for $39.99.';
 $('#baddBtn').disabled=picks.length<3;
