@@ -206,7 +206,7 @@ nav a:hover{background:var(--cream)}
 .gal .th6 button[aria-pressed="true"]{border-color:var(--navy)}
 .gal .th6 img{width:100%;height:100%;object-fit:cover;display:block}
 #rsv .rp.gp{padding:14px;align-items:stretch;background:#fff}
-@media(max-width:700px){#rsv .rp.gp{max-height:230px;padding:8px}.gal .th6{grid-template-columns:repeat(6,40px);justify-content:center}}
+@media(max-width:700px){#rsv .rp.gp{max-height:none;height:min(56vh,440px);padding:8px}.gal .th6{grid-template-columns:repeat(6,40px);justify-content:center}}
 .badge{position:absolute;left:10px;top:10px;background:var(--navy);color:var(--cream);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
 .card h3{font-size:18px;font-family:Inter;font-weight:700}
 .card .ln{font-size:14px;color:var(--mute);margin:0;flex:1}
@@ -783,28 +783,28 @@ P.push(
 {id:"k-canoe",name:"Canoe Kitty",line:"Paddling the lake, one tiny stroke at a time.",cat:"kids",price:12.99,tag:"Kids",s:{"base": "#F6D365", "cuff": "#3C6E91", "heel": "#1B2A41", "art": "<text x=\"59\" y=\"43\" text-anchor=\"middle\" font-family=\"Archivo Black, sans-serif\" font-size=\"6.3\" fill=\"#1B2A41\" letter-spacing=\"0.5\">PADDLE ON!</text><circle cx=\"78\" cy=\"58\" r=\"5\" fill=\"#fff\" opacity=\".8\"></circle><path d=\"M28,104 Q40,100 52,104 Q64,108 76,104 Q86,100 100,104 L140,110 L140,200 L28,200 Z\" fill=\"#3C6E91\"></path><path d=\"M36,116 Q42,113 48,116 M60,122 Q66,119 72,122\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1\" stroke-linecap=\"round\" opacity=\".8\"></path><path d=\"M73,74 L62,110\" stroke=\"#5E3B26\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path><path d=\"M60,106 L64,107 L61,116 L58,114 Z\" fill=\"#5E3B26\"></path><ellipse cx=\"57\" cy=\"90\" rx=\"8\" ry=\"7\" fill=\"#9AA3AE\"></ellipse><circle cx=\"57\" cy=\"78\" r=\"9\" fill=\"#9AA3AE\"></circle><path d=\"M49,74 L49,64 L55,70 Z M65,74 L65,64 L59,70 Z\" fill=\"#9AA3AE\"></path><path d=\"M50.5,71 L50.5,67 L53,69.5 Z M63.5,71 L63.5,67 L61,69.5 Z\" fill=\"#F2A7B8\"></path><circle cx=\"53.5\" cy=\"77.5\" r=\"1.5\" fill=\"#1B2A41\"></circle><circle cx=\"60.5\" cy=\"77.5\" r=\"1.5\" fill=\"#1B2A41\"></circle><circle cx=\"54.1\" cy=\"76.9\" r=\".55\" fill=\"#fff\"></circle><circle cx=\"61.1\" cy=\"76.9\" r=\".55\" fill=\"#fff\"></circle><circle cx=\"51\" cy=\"81\" r=\"1.8\" fill=\"#F2A7B8\" opacity=\".85\"></circle><circle cx=\"63\" cy=\"81\" r=\"1.8\" fill=\"#F2A7B8\" opacity=\".85\"></circle><path d=\"M56,80.6 L58,80.6 L57,81.8 Z\" fill=\"#F2A7B8\"></path><path d=\"M50,81 L44,80 M50,83 L44,84 M64,81 L70,80 M64,83 L70,84\" stroke=\"#1B2A41\" stroke-width=\".5\"></path><circle cx=\"66\" cy=\"88\" r=\"2.6\" fill=\"#9AA3AE\"></circle><path d=\"M38,94 Q57,104 80,94 Q78,102 70,104 L46,104 Q40,102 38,94 Z\" fill=\"#C21F35\"></path><path d=\"M38,94 Q57,100 80,94\" fill=\"none\" stroke=\"#8E1526\" stroke-width=\"1\"></path>", "alt": "Canoe Kitty kids sock"}}
 );
 /* product photos (shown instead of the drawing when present) */
-const IMGS={'k-moosicorn':['moosicorn-1','moosicorn-2','moosicorn-3','moosicorn-4','moosicorn-5'].map(n=>({src:`/media/kids/${n}.jpg?v=3`,alt:'Moosicorn kids socks'})),
-'k-rocket':['rocket-1','rocket-2','rocket-3','rocket-4','rocket-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Maple Rocket kids socks'})),
-'k-beaver':['beaver-1','beaver-2','beaver-3','beaver-4','beaver-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Hockey Beaver kids socks'})),
-'k-plow':['plow-1','plow-2','plow-3','plow-4','plow-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Snow Day Plow kids socks'})),
-'k-bunny':['bunny-1','bunny-2','bunny-3','bunny-4','bunny-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Skating Bunny kids socks'})),
-'k-dino':['dino-1','dino-2','dino-3','dino-4','dino-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Dino in a Toque kids socks'})),
-'k-pancakes':['pancakes-1','pancakes-2','pancakes-3','pancakes-4','pancakes-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Pancakes, Please kids socks'})),
-'k-owl':['owl-1','owl-2','owl-3','owl-4','owl-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Northern Lights Owl kids socks'})),
-'k-sasquatch':['sasquatch-1','sasquatch-2','sasquatch-3','sasquatch-4','sasquatch-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Sasquatch Hide & Seek kids socks'})),
-'k-canoe':['canoe-1','canoe-2','canoe-3','canoe-4','canoe-5'].map(n=>({src:`/media/kids/${n}.jpg?v=1`,alt:'Canoe Kitty kids socks'})),
-'loon':['loon-1','loon-2','loon-3','loon-4','loon-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Muskoka Loon crew socks'})),
-'six':['six-1','six-2','six-3','six-4','six-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'The Six Skyline crew socks'})),
-'rockies':['rockies-1','rockies-2','rockies-3','rockies-4','rockies-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Rockies Calling crew socks'})),
-'goose':['goose-1','goose-2','goose-3','goose-4','goose-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Goose on the Loose crew socks'})),
-'sorry':['sorry-1','sorry-2','sorry-3','sorry-4','sorry-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Sorry (Not Sorry) crew socks'})),
-'notcold':['notcold-1','notcold-2','notcold-3','notcold-4','notcold-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:"It's Not Cold, I'm Canadian crew socks"})),
-'stripes':['toque-1','toque-2','toque-3','toque-4','toque-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Toque Stripes crew socks'})),
-'panda':['panda-1','panda-2','panda-3','panda-4','panda-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Trash Panda crew socks'})),
-'grip':['grip-1','grip-2','grip-3','grip-4','grip-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Pilates Grip socks'})),
-'namaste':['namaste-1','namaste-2','namaste-3','namaste-4','namaste-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Namaste, Eh grip socks'})),
-'downward':['downward-1','downward-2','downward-3','downward-4','downward-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Downward Moose grip socks'})),
-'barre':['berry-1','berry-2','berry-3','berry-4','berry-5'].map(n=>({src:`/media/crew/${n}.jpg?v=1`,alt:'Berry Blush grip socks'}))};
+const IMGS={'k-moosicorn':['moosicorn-1','moosicorn-2','moosicorn-3','moosicorn-4','moosicorn-5'].map(n=>({src:`/media/kids/${n}.jpg?v=5`,alt:'Moosicorn kids socks'})),
+'k-rocket':['rocket-1','rocket-2','rocket-3','rocket-4','rocket-5'].map(n=>({src:`/media/kids/${n}.jpg?v=5`,alt:'Maple Rocket kids socks'})),
+'k-beaver':['beaver-1','beaver-2','beaver-3','beaver-4','beaver-5'].map(n=>({src:`/media/kids/${n}.jpg?v=5`,alt:'Hockey Beaver kids socks'})),
+'k-plow':['plow-1','plow-2','plow-3','plow-4','plow-5'].map(n=>({src:`/media/kids/${n}.jpg?v=5`,alt:'Snow Day Plow kids socks'})),
+'k-bunny':['bunny-1','bunny-2','bunny-3','bunny-4','bunny-5'].map(n=>({src:`/media/kids/${n}.jpg?v=5`,alt:'Skating Bunny kids socks'})),
+'k-dino':['dino-1','dino-2','dino-3','dino-4','dino-5'].map(n=>({src:`/media/kids/${n}.jpg?v=5`,alt:'Dino in a Toque kids socks'})),
+'k-pancakes':['pancakes-1','pancakes-2','pancakes-3','pancakes-4','pancakes-5'].map(n=>({src:`/media/kids/${n}.jpg?v=5`,alt:'Pancakes, Please kids socks'})),
+'k-owl':['owl-1','owl-2','owl-3','owl-4','owl-5'].map(n=>({src:`/media/kids/${n}.jpg?v=5`,alt:'Northern Lights Owl kids socks'})),
+'k-sasquatch':['sasquatch-1','sasquatch-2','sasquatch-3','sasquatch-4','sasquatch-5'].map(n=>({src:`/media/kids/${n}.jpg?v=5`,alt:'Sasquatch Hide & Seek kids socks'})),
+'k-canoe':['canoe-1','canoe-2','canoe-3','canoe-4','canoe-5'].map(n=>({src:`/media/kids/${n}.jpg?v=5`,alt:'Canoe Kitty kids socks'})),
+'loon':['loon-1','loon-2','loon-3','loon-4','loon-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'Muskoka Loon crew socks'})),
+'six':['six-1','six-2','six-3','six-4','six-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'The Six Skyline crew socks'})),
+'rockies':['rockies-1','rockies-2','rockies-3','rockies-4','rockies-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'Rockies Calling crew socks'})),
+'goose':['goose-1','goose-2','goose-3','goose-4','goose-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'Goose on the Loose crew socks'})),
+'sorry':['sorry-1','sorry-2','sorry-3','sorry-4','sorry-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'Sorry (Not Sorry) crew socks'})),
+'notcold':['notcold-1','notcold-2','notcold-3','notcold-4','notcold-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:"It's Not Cold, I'm Canadian crew socks"})),
+'stripes':['toque-1','toque-2','toque-3','toque-4','toque-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'Toque Stripes crew socks'})),
+'panda':['panda-1','panda-2','panda-3','panda-4','panda-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'Trash Panda crew socks'})),
+'grip':['grip-1','grip-2','grip-3','grip-4','grip-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'Pilates Grip socks'})),
+'namaste':['namaste-1','namaste-2','namaste-3','namaste-4','namaste-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'Namaste, Eh grip socks'})),
+'downward':['downward-1','downward-2','downward-3','downward-4','downward-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'Downward Moose grip socks'})),
+'barre':['berry-1','berry-2','berry-3','berry-4','berry-5'].map(n=>({src:`/media/crew/${n}.jpg?v=5`,alt:'Berry Blush grip socks'}))};
 P.forEach(p=>{if(IMGS[p.id])p.img=IMGS[p.id]});
 const REG={crew:24.99,grip:29.99};
 const BIG={crew:[6,74.99]};
