@@ -62,10 +62,25 @@ button{font:inherit;cursor:pointer}
 <style>
 #pre{position:fixed;inset:0;z-index:100;background:var(--navy);display:grid;place-items:center;color:var(--cream);transition:transform .8s cubic-bezier(.7,0,.2,1)}
 #pre.go{transform:translateY(-100%)}
-#pre svg{width:120px;height:120px;background:var(--cream);border-radius:50%;padding:14px;animation:hop .6s ease-in-out infinite alternate}
+#pre svg{width:150px;height:150px;overflow:visible;animation:hop .6s ease-in-out infinite alternate}
 @keyframes hop{to{transform:translateY(-14px) rotate(-4deg)}}
 </style>
-<div id="pre" aria-hidden="true"><svg><use href="#mark"/></svg></div>
+<div id="pre" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#F4EFE6"/>
+<g transform="translate(100 100) scale(0.86) translate(-108 -96)">
+<path d="M74,84 L64,64 Q46,64 30,50 L40,48 L30,36 L44,40 L40,24 L54,36 L58,20 L66,36 L74,26 L78,52 L84,78 Z" fill="#1B2A41"/>
+<path d="M118,80 L132,40 Q135,31 144,31 L172,28 Q186,27 186,39 Q186,50 173,51 L152,54 L132,86 Z" fill="#C21F35"/>
+<line x1="121" y1="70" x2="137" y2="78" stroke="#F4EFE6" stroke-width="4"/>
+<line x1="124" y1="62" x2="140" y2="71" stroke="#F4EFE6" stroke-width="4"/>
+<ellipse cx="62" cy="94" rx="15" ry="7" transform="rotate(-25 62 94)" fill="#1B2A41"/>
+<ellipse cx="138" cy="94" rx="15" ry="7" transform="rotate(25 138 94)" fill="#1B2A41"/>
+<path d="M76,82 Q100,70 124,82 L128,122 Q133,152 116,164 Q100,172 84,164 Q67,152 72,122 Z" fill="#1B2A41"/>
+<path d="M82,140 Q100,132 118,140 Q122,160 100,166 Q78,160 82,140 Z" fill="#2E4263"/>
+<ellipse cx="93" cy="152" rx="3" ry="4" fill="#F4EFE6"/>
+<ellipse cx="107" cy="152" rx="3" ry="4" fill="#F4EFE6"/>
+<circle cx="88" cy="106" r="7" fill="#F4EFE6"/><circle cx="89" cy="107" r="3.5" fill="#1B2A41"/>
+<circle cx="113" cy="106" r="4.5" fill="#F4EFE6"/><circle cx="113" cy="107" r="2.2" fill="#1B2A41"/>
+</g>
+</svg></div>
 
 <!-- Announcement bar -->
 <style>
