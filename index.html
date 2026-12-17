@@ -601,6 +601,64 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer ul a{te
 .df .r{display:flex;justify-content:space-between}.df .r.t{font-weight:700;font-size:18px}
 .nudge{background:#fff;border:1px dashed var(--red);color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
 .empty{text-align:center;padding:48px 10px;color:var(--mute)}
+/* ---- bag drawer v2 ---- */
+.drawer{width:min(440px,100%);background:#fff}
+.dh{padding:20px 22px 14px;border:0}
+.dh h2{font-family:var(--display,'Archivo Black'),sans-serif;font-size:26px;letter-spacing:-.3px}
+.dh h2 span{font-family:inherit;color:var(--mute);font-size:18px;margin-left:6px}
+.dx{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer}
+.dx:hover{background:var(--cream)}
+.ship{background:#fff;padding:0 22px 16px;font-weight:500;font-size:15px;border-bottom:1px solid var(--line)}
+.ship b{font-weight:800}
+.mile{position:relative;margin:40px 0 12px;height:8px;border-radius:99px;background:#ECE6DA}
+.mile>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--red),#E8563F);transition:width .5s}
+.mile .m{position:absolute;top:-5px;transform:translateX(-100%)}
+.mile .m s{display:block;width:18px;height:18px;margin:0 auto;border-radius:50%;background:#fff;border:2px solid #D8D0C1;text-decoration:none;font-size:10px;line-height:14px}
+.mile .m.ok s{background:var(--red);border-color:var(--red);color:#fff}
+.mile .m em{position:absolute;bottom:24px;right:0;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;color:var(--mute);text-align:right;line-height:1.25}
+.mile .m em u{display:block;text-decoration:none;font-size:12px;color:var(--navy)}
+.mile .m.ok em{color:var(--red)}
+.perkline{display:flex;gap:8px;align-items:center;margin-top:2px;font-size:13px;font-weight:600;color:var(--navy);background:#FFF4E0;border-radius:10px;padding:8px 10px}
+.items{padding:4px 22px}
+.it2{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.it2 .ph{width:84px;height:84px;border-radius:14px;background:#F6F3EE;overflow:hidden;display:grid;place-items:center}
+.it2 .ph img{width:100%;height:100%;object-fit:contain}
+.it2 .ph svg{height:70px}
+.it2 b{display:block;font-size:16px;line-height:1.25}
+.it2 .meta{font-size:13px;color:var(--mute);margin-top:3px}
+.it2 .tagz{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:#E7EEF7;color:var(--navy);padding:4px 8px;border-radius:6px}
+.it2 .pr{text-align:right;font-weight:800;font-size:16px;white-space:nowrap}
+.it2 .rm{display:block;margin:10px 0 0 auto;border:0;background:none;color:var(--mute);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.bndl{margin:14px 0 4px;border-radius:14px;background:var(--navy);color:#fff;padding:12px 14px;font-size:14px;font-weight:600;display:flex;gap:12px;align-items:center}
+.bndl .dots{display:flex;gap:4px;flex:none}.bndl .dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25)}.bndl .dots i.on{background:#E8A33D}
+.bndl small{display:block;font-weight:500;opacity:.75;font-size:12.5px}
+.upk{margin:14px 0;border:1.5px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:#FFFCF6}
+.upk .stack{display:flex}.upk .stack img,.upk .stack .sv{width:54px;height:54px;border-radius:12px;background:#fff;border:2px solid #FFFCF6;object-fit:contain;margin-left:-14px}.upk .stack>*:first-child{margin-left:0}
+.upk .stack .sv svg{height:46px}
+.upk b{font-size:14.5px;display:block}.upk small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.upk .save{display:inline-block;margin-top:5px;font-size:11px;font-weight:800;color:var(--pine,#2F7D6D);background:#E2F2EC;border-radius:6px;padding:2px 7px}
+.upk button,.yml button{border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+.upk button{padding:10px 16px;font-size:14px}
+.yml{padding:6px 0 18px}
+.yml h3{font-size:14px;letter-spacing:.8px;text-transform:uppercase;margin:6px 0 10px;font-family:inherit;font-weight:800}
+.yml .row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.yml .row::-webkit-scrollbar{display:none}
+.yml .c{flex:0 0 128px;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:8px;text-align:left}
+.yml .c img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#F6F3EE}
+.yml .c b{display:block;font-size:12.5px;line-height:1.25;margin-top:6px;min-height:31px}
+.yml .c span{display:block;font-size:12.5px;color:var(--mute);margin:2px 0 6px}
+.yml .c button{width:100%;padding:8px 0;font-size:12.5px}
+.df{border-top:1px solid var(--line);padding:14px 22px 14px;gap:4px;background:#fff;box-shadow:0 -8px 20px rgba(14,23,38,.05)}
+.df .r{font-size:14.5px}
+.df .r.t{font-size:19px;margin-top:4px}
+.df .r del{color:var(--mute);font-weight:500;margin-right:6px}
+.df .r .grn{color:var(--pine,#2F7D6D);font-weight:700}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:16px;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;margin-top:6px}
+.cta:hover{background:#0E1726}
+.trust2{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:11.5px;font-weight:600;color:var(--navy);margin-top:8px}
+.trust2 span{display:inline-flex;align-items:center;gap:4px}
+.fine2{text-align:center;font-size:12px;color:var(--mute);margin:2px 0 0}
+
 .modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;pointer-events:none}
 .modal .card2{pointer-events:auto;background:var(--paper);border-radius:28px;max-width:760px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;transform:scale(.9);opacity:0;transition:.35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .modal.on .card2{transform:none;opacity:1}
@@ -625,7 +683,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer ul a{te
 </style>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Your reservations" aria-hidden="true">
-<div class="dh"><h2>Your reservations</h2><button class="icon" id="closeCart" aria-label="Close">✕</button></div>
+<div class="dh"><h2 id="dTitle">Your bag</h2><button class="dx" id="closeCart" aria-label="Close">✕</button></div>
 <div class="ship" id="ship"></div>
 <div class="items" id="items"></div>
 <div class="df" id="df"></div>
@@ -869,9 +927,16 @@ function add(id,q=1){if((cart[id]||0)+q>STOCK){toast(`Only ${STOCK} pairs of thi
 function save(){store.set('cart',cart);renderCart()}
 function renderCart(){
 if(typeof resv!=='undefined'){const ids=resv.ids.filter(id=>P.find(p=>p.id===id));$('#count').textContent=ids.length;
-$('#ship').innerHTML='Free to reserve. Nothing is charged until launch.';
-$('#items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="it"><div class="th">${sock(p.s)}</div><div><b>${p.name}</b><small>${CATS[p.cat]}${p.cat==='kids'?' '+KSZ[kSize(id)]:''} · $${p.price} at launch</small></div><div class="qty"><button data-un="${id}" aria-label="Remove ${p.name}">✕</button></div></div>`}).join(''):`<div class="empty"><p>No reservations yet. Mo is waiting.</p><a class="btn" href="#shop" id="emptyShop">Pick your designs</a></div>`;
-$('#df').innerHTML=ids.length?`${packTip(ids)}<div class="nudge">🎁 First 50 to reserve get a free mystery pair in their first order</div><div class="r"><span>Price at launch</span><span>Crew $15.99 · Grip $19.99 · Kids $12.99</span></div><div class="r"><span>Shipping</span><span>$9.99 · free over $59</span></div><div class="r t"><span>To pay today</span><span>$0.00</span></div><p style="margin:0;font-size:14px;color:var(--mute)">We'll email ${resv.email||'you'} on launch day.</p>`:'';return}
+$('#dTitle').innerHTML=`Your bag<span>(${ids.length})</span>`;
+const full=ids.reduce((a,id)=>a+P.find(p=>p.id===id).price,0),pp=(()=>{try{return packPrice(ids)}catch(e){return full}})(),save=full-pp;
+const M1=SHIPFREE,maxv=SHIPFREE,left=Math.max(0,M1-pp);
+const mk=(v,lab,ok)=>`<span class="m${ok?' ok':''}" style="left:${v/maxv*100}%"><s>${ok?'✓':''}</s><em><u>$${v}</u>${lab}</em></span>`;
+$('#ship').innerHTML=(ids.length?(left>0?`You're <b>${money(left)}</b> away from <b>free shipping</b> at launch.`:`<b>Free shipping unlocked</b> 🎉`):`Free shipping on orders over $${M1}.`)+`<div class="mile"><i style="width:${Math.min(100,pp/maxv*100)}%"></i>${mk(M1,'Free shipping',pp>=M1)}</div><div class="perkline">🎁 First 50 to reserve get a free mystery pair in their first order</div>`;
+const nC=ids.filter(id=>P.find(p=>p.id===id).cat==='crew').length;
+const bundleBar=(()=>{const cats=[['crew',3,'Odd Crew','$39.99'],['grip',2,'Pilates grip','$35.99'],['kids',3,'kids','$29.99']];
+for(const[c,m,lab,price]of cats){const n=ids.filter(id=>P.find(p=>p.id===id).cat===c).length;if(n%m){const need=m-n%m;return `<div class="bndl"><span class="dots">${Array.from({length:m},(_,i)=>`<i class="${i<n%m?'on':''}"></i>`).join('')}</span><span>Add ${need} more ${lab} pair${need>1?'s':''} for ${m} for ${price}<small>Mix any designs. Bundle price applies at launch.</small></span></div>`}}return ''})();
+$('#items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id),im=p.img&&p.img[0]?`<img src="${p.img[0].src}" alt="">`:sock(p.s);return `<div class="it2"><div class="ph">${im}</div><div><b>${p.name}</b><div class="meta">${CATS[p.cat]}${p.cat==='kids'?' · '+KSZ[kSize(id)]:' · One size'}</div><span class="tagz">✓ Reserved</span></div><div><div class="pr">${money(p.price)}</div><button class="rm" data-un="${id}" aria-label="Remove ${p.name}">Remove</button></div></div>`}).join('')+bundleBar+packTip(ids)+alsoLike(ids):`<div class="empty"><p>Your bag is empty. Mo is waiting.</p><a class="btn" href="#shop" id="emptyShop">Pick your designs</a></div>`;
+$('#df').innerHTML=ids.length?`<div class="r"><span>Value at launch</span><span>${save>0.009?`<del>${money(full)}</del>`:''}${money(pp)}</span></div>${save>0.009?`<div class="r"><span>Bundle savings</span><span class="grn">−${money(save)}</span></div>`:''}<div class="r"><span>Shipping at launch</span><span>${pp>=SHIPFREE?'<span class="grn">Free</span>':money(SHIP)}</span></div><div class="r t"><span>To pay today</span><span>$0.00</span></div><button class="cta" id="keepShop">Keep shopping →</button><div class="trust2"><span>🔒 Free to reserve</span><span>↺ Cancel anytime</span><span>🍁 Ontario, Canada</span></div><p class="fine2">We'll email ${resv.email||'you'} on launch day.</p>`:'';return}
 const t=totals();$('#count').textContent=t.count;
 const left=Math.max(0,SHIPFREE-t.after);
 $('#ship').innerHTML=(t.count&&left===0?'Free shipping unlocked':`You're ${money(left)} away from free shipping`)+`<div class="bar"><i style="width:${Math.min(100,t.after/SHIPFREE*100)}%"></i></div>`;
@@ -909,8 +974,12 @@ PK.forEach((k,i)=>{if(!k.ids.every(id=>LIVE.find(p=>p.id===id)))return;const got
 if(got>0&&miss>0&&(!best||got/k.ids.length>best.r||(got/k.ids.length===best.r&&miss<best.miss)))best={k,i,r:got/k.ids.length,miss}});
 if(!best)return '';const k=best.k,miss=k.ids.filter(id=>!have.has(id)),mp=miss.map(id=>P.find(p=>p.id===id));
 const full=k.ids.reduce((s,id)=>s+P.find(p=>p.id===id).price,0),pr=packPrice(k.ids);
-return `<div class="ups packtip"><div class="th">${sock(mp[0].s)}</div><div><b>Complete ${k.name}</b><small>Add ${mp.map(p=>p.name).join(' + ')} · whole pack $${pr.toFixed(2)}${full-pr>0.009?` (save $${(full-pr).toFixed(2)})`:''}</small></div><button type="button" data-pk="${best.i}">Add ${miss.length>1?'them':'it'}</button></div>`}
-$('#drawer').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;const have=new Set(resv.ids);openRsv(PACKS[+b.dataset.pk].ids.filter(id=>!have.has(id)))});
+const ph=p=>p.img&&p.img[0]?`<img src="${p.img[0].src}" alt="">`:`<span class="sv">${sock(p.s)}</span>`;
+return `<div class="upk packtip"><div class="stack">${mp.map(ph).join('')}</div><div><b>Complete ${k.name}</b><small>Add ${mp.map(p=>p.name).join(' + ')}</small>${full-pr>0.009?`<span class="save">Save $${(full-pr).toFixed(2)} · pack $${pr.toFixed(2)}</span>`:''}</div><button type="button" data-pk="${best.i}">+ Add</button></div>`}
+function alsoLike(ids){const have=new Set(ids),cats=ids.map(id=>P.find(p=>p.id===id).cat);const main=cats.sort((a,b)=>cats.filter(x=>x===b).length-cats.filter(x=>x===a).length)[0];
+const pool=[...LIVE,...(typeof KIDS!=='undefined'?KIDS:[])].filter(p=>!have.has(p.id)&&!p.soon);const pick=[...pool.filter(p=>p.cat===main),...pool.filter(p=>p.cat!==main)].slice(0,6);
+if(!pick.length)return '';return `<div class="yml"><h3>You might also like</h3><div class="row">${pick.map(p=>`<div class="c">${p.img&&p.img[0]?`<img src="${p.img[0].src}" alt="">`:sock(p.s)}<b>${p.name}</b><span>${money(p.price)}</span><button type="button" data-rv="${p.id}">+ Reserve</button></div>`).join('')}</div></div>`}
+$('#drawer').addEventListener('click',e=>{if(e.target.id==='keepShop'){openCart(false);return}const rv=e.target.closest('[data-rv]');if(rv){openRsv([rv.dataset.rv]);return}const b=e.target.closest('[data-pk]');if(!b)return;const have=new Set(resv.ids);openRsv(PACKS[+b.dataset.pk].ids.filter(id=>!have.has(id)))});
 renderCart();
 function renderPacks(){const el=$('#pgrid');if(!el)return;
 el.innerHTML=PACKS.filter(k=>k.ids.every(id=>LIVE.find(p=>p.id===id))).map((k,i)=>{const ps=k.ids.map(id=>P.find(p=>p.id===id));const full=ps.reduce((s,p)=>s+p.price,0),pr=packPrice(k.ids);
