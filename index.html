@@ -245,7 +245,7 @@ nav a:hover{background:var(--cream)}
 <section class="shop kids wrap" id="kids" aria-labelledby="kidsH">
 <div class="khead"><div><span class="kbadge">NEW · ODD MOOSE KIDS</span><h2 id="kidsH" class="rv" style="margin-top:10px">Odd socks for small feet.</h2>
 <p>Original cartoons with a Canadian twist, knitted in so nothing comes off. Two sizes, and grip dots on the small ones so little feet don't slide.</p></div>
-<div class="kfacts"><span>$12.99 a pair</span><span>3 for $29.99</span><span>S · ages 3–6</span><span>M · ages 7–10</span></div></div>
+<div class="kfacts"><span><b>S</b> ages 3–6 · $12.99 · 3 for $29.99</span><span><b>M</b> ages 7–10 · $13.99 · 3 for $32.99</span><span>Mix sizes in any 3-pack</span></div></div>
 <div class="grid" id="kgrid"></div>
 </section>
 
@@ -875,7 +875,7 @@ const TABS={all:'All',crew:'Odd Crew',grip:'Pilates grip'};
 const WHEN={dress:'Dec 2027',basics:'Sept 2027',grip:'Dec 2027'};
 
 /* ---------- announcement bar ---------- */
-const ANN=['First 50 to reserve get a free mystery pair with their first order','New designs every 100 days','Only 50 pairs of each design','Free shipping across Canada on orders $59+','New: Odd Moose Kids, 3 pairs for $29.99','Launch drop: any 3 Odd Crew pairs for $39.99, or 6 for $74.99','Free Odd Moose sticker pack on orders $75+','Join the list and get 10% off your first order'];
+const ANN=['First 50 to reserve get a free mystery pair with their first order','New designs every 100 days','Only 50 pairs of each design','Free shipping across Canada on orders $59+','New: Odd Moose Kids, 3 pairs from $29.99','Launch drop: any 3 Odd Crew pairs for $39.99, or 6 for $74.99','Free Odd Moose sticker pack on orders $75+','Join the list and get 10% off your first order'];
 let ai=0;const at=$('#annText');
 const annGo=d=>{ai=(ai+d+ANN.length)%ANN.length;at.style.opacity=0;setTimeout(()=>{at.textContent=ANN[ai];at.style.opacity=1},250)};
 document.querySelector('.ann .prev').onclick=()=>annGo(-1);document.querySelector('.ann .next').onclick=()=>annGo(1);
@@ -906,8 +906,10 @@ $('#grid').onclick=$('#ggrid').onclick=e=>{const b=e.target.closest('.add');if(!
 
 /* ---------- kids section ---------- */
 function kSize(id){resv.sz=resv.sz||{};return resv.sz[id]||'S'}
+const KPR={S:[12.99,29.99],M:[13.99,32.99]},KSAVE=8.98;
+function priceOf(id){const p=P.find(x=>x.id===id);return p&&p.cat==='kids'?KPR[kSize(id)][0]:p?p.price:0}
 function renderKids(){
-$('#kgrid').innerHTML=KIDS.map(p=>{const sz=kSize(p.id);return `<article class="card"><div class="ph${p.img?' photo':''}"><span class="badge">Kids</span>${p.img?`<img src="${p.img[0].src}" alt="${p.img[0].alt}, pair" loading="lazy" width="900" height="900"><img class="alt" src="${p.img[1].src}" alt="" loading="lazy" width="900" height="900">`:sock(p.s)}</div><h3>${p.name}</h3><p class="ln">${p.line}</p><div class="ksz" role="group" aria-label="Size for ${p.name}">${Object.keys(KSZ).map(k=>`<button type="button" data-ksz="${k}" data-kid="${p.id}" aria-pressed="${k===sz}" title="${KSZ[k]}">${k} <small>${k==='S'?'3–6':'7–10'}</small></button>`).join('')}</div><div class="row"><span class="price">$${p.price}<small> · ${TIER.kids[0]} for $${TIER.kids[1]}</small><small class="made">${STOCK} made per size · free to reserve</small></span><button class="add${isR(p.id)?' done':''}" data-id="${p.id}">${isR(p.id)?'Reserved ✓':'Reserve'}</button></div></article>`}).join('')}
+$('#kgrid').innerHTML=KIDS.map(p=>{const sz=kSize(p.id);return `<article class="card"><div class="ph${p.img?' photo':''}"><span class="badge">Kids</span>${p.img?`<img src="${p.img[0].src}" alt="${p.img[0].alt}, pair" loading="lazy" width="900" height="900"><img class="alt" src="${p.img[1].src}" alt="" loading="lazy" width="900" height="900">`:sock(p.s)}</div><h3>${p.name}</h3><p class="ln">${p.line}</p><div class="ksz" role="group" aria-label="Size for ${p.name}">${Object.keys(KSZ).map(k=>`<button type="button" data-ksz="${k}" data-kid="${p.id}" aria-pressed="${k===sz}" title="${KSZ[k]}">${k} <small>${k==='S'?'3–6':'7–10'}</small></button>`).join('')}</div><div class="row"><span class="price">$${KPR[sz][0]}<small> · 3 for $${KPR[sz][1]}</small><small class="made">${STOCK} made per size · free to reserve</small></span><button class="add${isR(p.id)?' done':''}" data-id="${p.id}">${isR(p.id)?'Reserved ✓':'Reserve'}</button></div></article>`}).join('')}
 $('#kgrid').onclick=e=>{const z=e.target.closest('[data-ksz]');if(z){resv.sz=resv.sz||{};resv.sz[z.dataset.kid]=z.dataset.ksz;store.set('resv',resv);renderKids();return}const b=e.target.closest('.add');if(b)openRsv([b.dataset.id])};
 renderKids();
 
@@ -928,14 +930,14 @@ function save(){store.set('cart',cart);renderCart()}
 function renderCart(){
 if(typeof resv!=='undefined'){const ids=resv.ids.filter(id=>P.find(p=>p.id===id));$('#count').textContent=ids.length;
 $('#dTitle').innerHTML=`Your bag<span>(${ids.length})</span>`;
-const full=ids.reduce((a,id)=>a+P.find(p=>p.id===id).price,0),pp=(()=>{try{return packPrice(ids)}catch(e){return full}})(),save=full-pp;
+const full=ids.reduce((a,id)=>a+priceOf(id),0),pp=(()=>{try{return packPrice(ids)}catch(e){return full}})(),save=full-pp;
 const M1=SHIPFREE,maxv=SHIPFREE,left=Math.max(0,M1-pp);
 const mk=(v,lab,ok)=>`<span class="m${ok?' ok':''}" style="left:${v/maxv*100}%"><s>${ok?'✓':''}</s><em><u>$${v}</u>${lab}</em></span>`;
 $('#ship').innerHTML=(ids.length?(left>0?`You're <b>${money(left)}</b> away from <b>free shipping</b> at launch.`:`<b>Free shipping unlocked</b> 🎉`):`Free shipping on orders over $${M1}.`)+`<div class="mile"><i style="width:${Math.min(100,pp/maxv*100)}%"></i>${mk(M1,'Free shipping',pp>=M1)}</div><div class="perkline">🎁 First 50 to reserve get a free mystery pair in their first order</div>`;
 const nC=ids.filter(id=>P.find(p=>p.id===id).cat==='crew').length;
-const bundleBar=(()=>{const cats=[['crew',3,'Odd Crew','$39.99'],['grip',2,'Pilates grip','$35.99'],['kids',3,'kids','$29.99']];
-for(const[c,m,lab,price]of cats){const n=ids.filter(id=>P.find(p=>p.id===id).cat===c).length;if(n%m){const need=m-n%m;return `<div class="bndl"><span class="dots">${Array.from({length:m},(_,i)=>`<i class="${i<n%m?'on':''}"></i>`).join('')}</span><span>Add ${need} more ${lab} pair${need>1?'s':''} for ${m} for ${price}<small>Mix any designs. Bundle price applies at launch.</small></span></div>`}}return ''})();
-$('#items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id),im=p.img&&p.img[0]?`<img src="${p.img[0].src}" alt="">`:sock(p.s);return `<div class="it2"><div class="ph">${im}</div><div><b>${p.name}</b><div class="meta">${CATS[p.cat]}${p.cat==='kids'?' · '+KSZ[kSize(id)]:' · One size'}</div><span class="tagz">✓ Reserved</span></div><div><div class="pr">${money(p.price)}</div><button class="rm" data-un="${id}" aria-label="Remove ${p.name}">Remove</button></div></div>`}).join('')+bundleBar+packTip(ids)+alsoLike(ids):`<div class="empty"><p>Your bag is empty. Mo is waiting.</p><a class="btn" href="#shop" id="emptyShop">Pick your designs</a></div>`;
+const bundleBar=(()=>{const cats=[['crew',3,'Odd Crew','$39.99'],['grip',2,'Pilates grip','$35.99'],['kids',3,'kids','from $29.99']];
+for(const[c,m,lab,price]of cats){const n=ids.filter(id=>P.find(p=>p.id===id).cat===c).length;if(n%m){const need=m-n%m;return `<div class="bndl"><span class="dots">${Array.from({length:m},(_,i)=>`<i class="${i<n%m?'on':''}"></i>`).join('')}</span><span>Add ${need} more ${lab} pair${need>1?'s':''}: ${m} for ${price}<small>Mix any designs. Bundle price applies at launch.</small></span></div>`}}return ''})();
+$('#items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id),im=p.img&&p.img[0]?`<img src="${p.img[0].src}" alt="">`:sock(p.s);return `<div class="it2"><div class="ph">${im}</div><div><b>${p.name}</b><div class="meta">${CATS[p.cat]}${p.cat==='kids'?' · '+KSZ[kSize(id)]:' · One size'}</div><span class="tagz">✓ Reserved</span></div><div><div class="pr">${money(priceOf(id))}</div><button class="rm" data-un="${id}" aria-label="Remove ${p.name}">Remove</button></div></div>`}).join('')+bundleBar+packTip(ids)+alsoLike(ids):`<div class="empty"><p>Your bag is empty. Mo is waiting.</p><a class="btn" href="#shop" id="emptyShop">Pick your designs</a></div>`;
 $('#df').innerHTML=ids.length?`<div class="r"><span>Value at launch</span><span>${save>0.009?`<del>${money(full)}</del>`:''}${money(pp)}</span></div>${save>0.009?`<div class="r"><span>Bundle savings</span><span class="grn">−${money(save)}</span></div>`:''}<div class="r"><span>Shipping at launch</span><span>${pp>=SHIPFREE?'<span class="grn">Free</span>':money(SHIP)}</span></div><div class="r t"><span>To pay today</span><span>$0.00</span></div><button class="cta" id="keepShop">Keep shopping →</button><div class="trust2"><span>🔒 Free to reserve</span><span>↺ Cancel anytime</span><span>🍁 Ontario, Canada</span></div><p class="fine2">We'll email ${resv.email||'you'} on launch day.</p>`:'';return}
 const t=totals();$('#count').textContent=t.count;
 const left=Math.max(0,SHIPFREE-t.after);
@@ -966,8 +968,9 @@ const PACKS=[
 {name:'The Cottage Pack',line:'Lake, mountains and a toque. Long weekend energy.',ids:['loon','rockies','stripes']},
 {name:'The Full Moose',line:'Six designs, the best price per pair we do.',ids:['sorry','notcold','rockies','six','panda','goose']},
 {name:'The Studio Pack',line:'Two grip pairs for yoga, Pilates and barre.',ids:['grip','namaste']}];
-function packPrice(ids){const n={crew:0,grip:0,kids:0,dress:0,basics:0};ids.forEach(id=>{const p=P.find(x=>x.id===id);if(p)n[p.cat]++});
-return Object.entries(TIER).reduce((s,[k,[m,b,u]])=>{let c=n[k],x=0;if(BIG[k]){x+=Math.floor(c/BIG[k][0])*BIG[k][1];c%=BIG[k][0]}return s+x+Math.floor(c/m)*b+(c%m)*u},0)}
+function packPrice(ids){const n={crew:0,grip:0,kids:0,dress:0,basics:0};let kid=0;ids.forEach(id=>{const p=P.find(x=>x.id===id);if(!p)return;if(p.cat==='kids')kid+=priceOf(id);else n[p.cat]++});
+const nk=ids.filter(id=>P.find(p=>p.id===id)?.cat==='kids').length;kid=kid-KSAVE*Math.floor(nk/3);
+return kid+Object.entries(TIER).reduce((s,[k,[m,b,u]])=>{let c=n[k],x=0;if(BIG[k]){x+=Math.floor(c/BIG[k][0])*BIG[k][1];c%=BIG[k][0]}return s+x+Math.floor(c/m)*b+(c%m)*u},0)}
 /* ---------- pack suggestion in the bag ---------- */
 function packTip(ids){let PK;try{PK=PACKS}catch(e){return ''}const have=new Set(ids);let best=null;
 PK.forEach((k,i)=>{if(!k.ids.every(id=>LIVE.find(p=>p.id===id)))return;const got=k.ids.filter(id=>have.has(id)).length,miss=k.ids.length-got;
@@ -996,7 +999,7 @@ let rIds=[];
 function openRsv(ids){rIds=ids.filter(Boolean);const ps=rIds.map(id=>P.find(p=>p.id===id));
 const g=ps.length===1&&ps[0].img;$('#rsvPic').className='rp'+(ps.length>1?' many':'')+(g?' gp':'');$('#rsvPic').innerHTML=g?`<div class="gal"><div class="main"><img id="galMain" src="${g[0].src}" alt="${g[0].alt}"></div><div class="th6" role="group" aria-label="More photos">${g.map((im,i)=>`<button type="button" data-gi="${i}" aria-pressed="${i===0}" aria-label="Photo ${i+1} of ${g.length}"><img src="${im.src}" alt=""></button>`).join('')}</div></div>`:ps.map(p=>sock(p.s)).join('');
 $('#rsvH').textContent=ps.length>1?`Reserve these ${ps.length} pairs`:`Reserve ${ps[0].name}`+(ps[0].cat==='kids'?` (size ${KSZ[kSize(ps[0].id)]})`:'');
-const cs=[...new Set(ps.map(p=>p.cat))];$('#rPrice').textContent='Buy '+(ps.length>1?'them':'it')+' then for '+cs.map(c=>`$${TIER[c][2]} a pair (${TIER[c][0]} for $${TIER[c][1]})`).join(' or ')+'. Free shipping across Canada over $59.';$('#rEmail').value=resv.email||'';$('#rMsg').textContent='';$('#rBtn').textContent=ps.every(p=>isR(p.id))?'Already reserved ✓':'Reserve free';
+const cs=[...new Set(ps.map(p=>p.cat))];$('#rPrice').textContent='Buy '+(ps.length>1?'them':'it')+' then for '+cs.map(c=>c==='kids'?(ps.length===1?`$${KPR[kSize(ps[0].id)][0]} a pair (3 for $${KPR[kSize(ps[0].id)][1]})`:'$12.99 a pair in S or $13.99 in M (3 from $29.99)'):`$${TIER[c][2]} a pair (${TIER[c][0]} for $${TIER[c][1]})`).join(' or ')+'. Free shipping across Canada over $59.';$('#rEmail').value=resv.email||'';$('#rMsg').textContent='';$('#rBtn').textContent=ps.every(p=>isR(p.id))?'Already reserved ✓':'Reserve free';
 const xs=pairsWith(rIds);$('#rXs').innerHTML=xs.length?`<b>Pairs well with</b>${xs.map(p=>`<button type="button" data-xs="${p.id}">+ ${p.name}</button>`).join('')}`:'';
 $('#rsv').classList.add('on');setTimeout(()=>$('#rEmail').focus(),50)}
 function closeRsv(){$('#rsv').classList.remove('on')}
